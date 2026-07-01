@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Practice venvs — never commit
+.pip_practice/
+pip_exercises/venv*/
