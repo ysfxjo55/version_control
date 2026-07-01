@@ -1,0 +1,90 @@
+---
+description: ML learning roadmap, progress, and tooling decisions for this project
+alwaysApply: true
+---
+
+# ML Learning Path — Persistent Context
+
+## Goal
+User is training to become a **Machine Learning Engineer** (~12–20 months, 3–5 hrs/day).
+
+## Memory rule
+**Update this file whenever we make learning-path decisions** (tools, order, projects, pacing). User expects continuity across chats.
+
+## Roadmap strategy
+- **Primary spine:** [roadmap.sh Python](https://roadmap.sh/python) → [roadmap.sh ML](https://roadmap.sh/machine-learning)
+- **Secondary:** `machine-learning-roadmap-v2.pdf` (Mosh) — timing & checklist only
+- **Projects bridge:** [roadmap.sh/python/projects](https://roadmap.sh/python/projects) — pick 2–3 data projects only, NOT the full list
+- **Prior learning:** DataCamp Associate Python Developer (complete); DataCamp DSA in Python (shallow — revisit before interviews)
+
+## Package manager stack (decided)
+- **pip + venv:** Done (`pip_mastery.ipynb`)
+- **uv:** Done (`uv_mastery.ipynb`) — daily driver for new projects
+- **Skip:** pipenv, Poetry, pdm, conda (until GPU/CUDA issues)
+
+## Git (decided)
+- **Status:** IN PROGRESS — target **2 focused days** (not Mosh's 1–2 week calendar pacing)
+- **Resources:** `git_mastery.ipynb` (primary) + [Mosh YouTube free](https://www.youtube.com/watch?v=8JJ101D3knE) (optional 1h) + [roadmap.sh/git-github](https://roadmap.sh/git-github) (end checklist)
+- **NO** paid Mosh Git course
+- Git not on roadmap.sh Python map — use git-github roadmap instead
+
+## Post-Git plan (decided)
+Do **2–3 roadmap.sh data projects** as separate `uv init` repos (Pandas prep before ML):
+1. Exploring the Iris Dataset (EDA)
+2. Clean a CSV with Pandas
+3. Data Visualization Basics (Matplotlib/Seaborn)
+- **Optional:** GitHub User Activity CLI (after Git)
+- **Skip:** most CLI/API/web beginner projects, all intermediate/advanced projects for now
+- Then: SQL basics + enter roadmap.sh ML (don't skip straight to ML)
+
+## Project conventions
+- New project: `uv init <name> --app` → own GitHub repo
+- Daily: `uv add` → `uv run` → `git commit` → `git push`
+- Commit: `pyproject.toml` + `uv.lock` + code; never `.venv/`
+- FastAPI/ML APIs: uv native + `uv run uvicorn` (after first data projects)
+- Dev deps: `uv add --dev`; prod: `uv sync --no-dev`
+
+## Progress tracker
+| Topic | Status | Artifact |
+|-------|--------|----------|
+| pip, PyPI, venv | Done | `pip_mastery.ipynb`, `pip_exercises/` |
+| uv (pip + native) | Done | `uv_mastery.ipynb`, `uv_exercises/`, `uv_mastery/` |
+| DataCamp Python | Done | OOP, decorators, context mgrs, regex, modules |
+| DataCamp DSA | Shallow | Revisit before job prep |
+| Git | In progress (2 days) | `git_mastery.ipynb` |
+| roadmap.sh data projects | Not started | Iris → CSV clean → viz |
+| NumPy/Pandas/Matplotlib | Via data projects | After Git |
+| SQL, Math | Not started | Parallel after data projects start |
+| scikit-learn / ML | Not started | After Pandas comfortable |
+| FastAPI + Docker | Not started | After first ML fundamentals |
+
+## roadmap.sh Python — skip vs do
+**Done:** package managers (pip/uv), OOP, comprehensions, context mgrs, modules, regex, environments
+**Skip for now:** Poetry/pdm/conda/pipenv, concurrency deep, Sphinx, static typing deep, most framework projects
+**Do later:** FastAPI, Pydantic, ruff formalized in projects
+
+## Phase order
+1. Git (2 days) → push `machine_learning_path` to GitHub
+2. 2–3 roadmap.sh **data** projects (uv + git each)
+3. SQL + Math (parallel)
+4. roadmap.sh ML → scikit-learn → deep learning
+5. FastAPI + Docker deployment
+
+## Workspace layout
+```
+machine_learning_path/
+├── pip_mastery.ipynb
+├── uv_mastery.ipynb
+├── git_mastery.ipynb
+├── pip_exercises/
+├── uv_exercises/
+├── uv_mastery/
+├── .cursor/rules/ml-learning-path.mdc
+└── machine-learning-roadmap-v2.pdf
+```
+
+## Coaching preferences
+- Notebook-first learning (pip/uv/git pattern) + terminal exercises
+- Step-by-step; user masters from guides, not dependency on AI for every command
+- macOS; Python 3.9 system + uv may use 3.14 for native projects
+- Common mistakes: nested venv paths, notebook kernel ≠ terminal venv, `uv pip` without activate
