@@ -13,9 +13,11 @@ User is training to become a **Machine Learning Engineer** (~12–20 months, 3�
 
 ## Roadmap strategy
 - **Primary spine:** [roadmap.sh Python](https://roadmap.sh/python) → [roadmap.sh ML](https://roadmap.sh/machine-learning)
-- **Secondary:** `machine-learning-roadmap-v2.pdf` (Mosh) — timing & checklist only
+- **Secondary:** `machine-learning-roadmap-v2.pdf` (Mosh) — timing & checklist only, NOT the main curriculum
 - **Projects bridge:** [roadmap.sh/python/projects](https://roadmap.sh/python/projects) — pick 2–3 data projects only, NOT the full list
+- **Git:** separate map [roadmap.sh/git-github](https://roadmap.sh/git-github) — NOT on Python roadmap; done
 - **Prior learning:** DataCamp Associate Python Developer (complete); DataCamp DSA in Python (shallow — revisit before interviews)
+- **Do NOT:** complete every node on Python roadmap; cherry-pick for MLE path
 
 ## Package manager stack (decided)
 - **pip + venv:** Done (`pip_mastery.ipynb`)
@@ -74,11 +76,22 @@ Do **2–3 roadmap.sh data projects** as separate `uv init` repos (Pandas prep b
 **Do later:** FastAPI, Pydantic, ruff formalized in projects
 
 ## Phase order
-1. ~~Git (2 days) → push `machine_learning_path` to GitHub~~ **Done**
+1. ~~Git~~ **Done** (git-github map + `git_mastery.ipynb`)
 2. 2–3 roadmap.sh **data** projects (uv + git each) ← **current**
 3. SQL + Math (parallel)
 4. roadmap.sh ML → scikit-learn → deep learning
-5. FastAPI + Docker deployment
+5. FastAPI + Pydantic + Docker — deploy a trained model (after ML basics, NOT after data projects)
+6. Job prep: DSA deep refresh (DataCamp was shallow; skip Mosh DSA course until ~2–3 months before applying)
+
+## After data projects — explicit decisions (don't forget)
+| Topic | When | Notes |
+|-------|------|-------|
+| **DSA / Mosh data structures** | Job prep only | Don't block ML; DataCamp basics enough for now |
+| **FastAPI + Pydantic** | Phase 5, after scikit-learn | Important for MLE, but learn when you have a model to serve |
+| **Full Python roadmap** | Never complete wholesale | Skip Django/Flask/Poetry/conda/concurrency deep/Sphinx for now |
+| **SQL** | Phase 3, parallel with math | After Pandas comfortable from projects |
+| **Math** | Phase 3, parallel with SQL | Linear algebra + stats, light at first |
+| **Chess AI Coach** | Side project OK | Does not replace Iris / Pandas track |
 
 ## Workspace layout
 ```
