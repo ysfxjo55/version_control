@@ -23,18 +23,27 @@ User is training to become a **Machine Learning Engineer** (~12–20 months, 3�
 - **Skip:** pipenv, Poetry, pdm, conda (until GPU/CUDA issues)
 
 ## Git (decided)
-- **Status:** IN PROGRESS — target **2 focused days** (not Mosh's 1–2 week calendar pacing)
-- **Resources:** `git_mastery.ipynb` (primary) + [Mosh YouTube free](https://www.youtube.com/watch?v=8JJ101D3knE) (optional 1h) + [roadmap.sh/git-github](https://roadmap.sh/git-github) (end checklist)
-- **NO** paid Mosh Git course
-- Git not on roadmap.sh Python map — use git-github roadmap instead
+- **Status:** DONE for daily MLE work — move on to data projects
+- **Completed:**
+  - `git_mastery.ipynb` exercises 1–7 (init, push, branch, diff, stash, PR, restore/reset)
+  - Mosh YouTube (watched)
+  - Real repos: [ysfxjo55/version_control](https://github.com/ysfxjo55/version_control), chess coach (`chess-agent/local-chess-ai-couch`)
+  - Boot.dev Learn Git: ch 1–4 (setup, repos, internals, config) + ch 11 (gitignore); ch 2–3 fully done
+  - Skills: `cat-file` (commit→tree→blob), local vs global config, `gh pr create`, nested repos lesson
+- **Boot.dev skipped (covered elsewhere or defer):** ch 5–10 branching/merge/rebase/reset/remote/GitHub — branching/remote/PR already practiced; rebase deferred to job prep
+- **Optional 30–60 min gap:** simulate one merge conflict (only unchecked item worth doing)
+- **Reference:** `git_uv_cheatsheet.md` (pinned daily reference for Git + uv)
+- **NO** paid Mosh Git course; roadmap.sh/git-github left side = done enough, right side (Actions/API) = later
 
-## Post-Git plan (decided)
+## Post-Git plan (decided) ← **current phase**
 Do **2–3 roadmap.sh data projects** as separate `uv init` repos (Pandas prep before ML):
-1. Exploring the Iris Dataset (EDA)
+1. Exploring the Iris Dataset (EDA) — **start here**
 2. Clean a CSV with Pandas
 3. Data Visualization Basics (Matplotlib/Seaborn)
-- **Optional:** GitHub User Activity CLI (after Git)
+- **Side project (parallel OK):** Local Chess AI Coach — uv + git practice, not a substitute for Iris/Pandas
+- **Optional:** GitHub User Activity CLI
 - **Skip:** most CLI/API/web beginner projects, all intermediate/advanced projects for now
+- **OOP:** basics from DataCamp = enough; revisit via sklearn/PyTorch later, not a detour now
 - Then: SQL basics + enter roadmap.sh ML (don't skip straight to ML)
 
 ## Project conventions
@@ -51,8 +60,9 @@ Do **2–3 roadmap.sh data projects** as separate `uv init` repos (Pandas prep b
 | uv (pip + native) | Done | `uv_mastery.ipynb`, `uv_exercises/`, `uv_mastery/` |
 | DataCamp Python | Done | OOP, decorators, context mgrs, regex, modules |
 | DataCamp DSA | Shallow | Revisit before job prep |
-| Git | In progress (2 days) | `git_mastery.ipynb` |
-| roadmap.sh data projects | Not started | Iris → CSV clean → viz |
+| Git | Done | `git_mastery.ipynb`, `git_uv_cheatsheet.md`, Boot.dev 1–4+11, GitHub `version_control` |
+| Chess AI Coach (side) | In progress | `chess-agent/local-chess-ai-couch` on GitHub |
+| roadmap.sh data projects | Not started ← **next** | Iris → CSV clean → viz |
 | NumPy/Pandas/Matplotlib | Via data projects | After Git |
 | SQL, Math | Not started | Parallel after data projects start |
 | scikit-learn / ML | Not started | After Pandas comfortable |
@@ -64,8 +74,8 @@ Do **2–3 roadmap.sh data projects** as separate `uv init` repos (Pandas prep b
 **Do later:** FastAPI, Pydantic, ruff formalized in projects
 
 ## Phase order
-1. Git (2 days) → push `machine_learning_path` to GitHub
-2. 2–3 roadmap.sh **data** projects (uv + git each)
+1. ~~Git (2 days) → push `machine_learning_path` to GitHub~~ **Done**
+2. 2–3 roadmap.sh **data** projects (uv + git each) ← **current**
 3. SQL + Math (parallel)
 4. roadmap.sh ML → scikit-learn → deep learning
 5. FastAPI + Docker deployment
@@ -76,15 +86,20 @@ machine_learning_path/
 ├── pip_mastery.ipynb
 ├── uv_mastery.ipynb
 ├── git_mastery.ipynb
+├── git_uv_cheatsheet.md
 ├── pip_exercises/
 ├── uv_exercises/
 ├── uv_mastery/
+├── webflyx/          # Boot.dev git sandbox (nested repo)
+├── quotes/           # Boot.dev git sandbox
 ├── .cursor/rules/ml-learning-path.mdc
 └── machine-learning-roadmap-v2.pdf
+
+~/Desktop/projects/chess-agent/local-chess-ai-couch/   # side project (separate repo)
 ```
 
 ## Coaching preferences
 - Notebook-first learning (pip/uv/git pattern) + terminal exercises
 - Step-by-step; user masters from guides, not dependency on AI for every command
 - macOS; Python 3.9 system + uv may use 3.14 for native projects
-- Common mistakes: nested venv paths, notebook kernel ≠ terminal venv, `uv pip` without activate
+- Common mistakes: nested venv paths, notebook kernel ≠ terminal venv, `uv pip` without activate, `git add .` commits venvs, Boot.dev runs from repo root not subfolders, each nested `.git` = separate object DB
